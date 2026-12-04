@@ -1,0 +1,45 @@
+
+class TaxiBooking:
+    def book(self):
+        print("Taxi booking confirmed!")
+
+class BusBooking:
+    def book(self):
+        print("Bus booking confirmed!")
+
+class TrainBooking:
+    def book(self):
+        print("Train booking confirmed!")
+
+class FlightBooking:
+    def book(self):
+        print("Flight booking confirmed!")
+
+class TransportFactory:
+    def createTransport(self, transport_type):
+        if transport_type == "taxi" or transport_type == "1":
+            return TaxiBooking()
+        elif transport_type == "bus" or transport_type == "2":
+            return BusBooking()
+        elif transport_type == "train" or transport_type == "3":
+            return TrainBooking()
+        elif transport_type == "flight" or transport_type == "4":
+            return FlightBooking()
+        else:
+            raise ValueError("Invalid transport type")
+
+factory = TransportFactory()
+while True:
+    print("Select transport type:")
+    print("1. Taxi")
+    print("2. Bus")
+    print("3. Train")
+    print("4. Flight")
+    user_input = input("Enter your choice (1-4) or 'exit' to quit: ")
+    if user_input.lower() == 'exit':
+        print("Exiting the booking system.")
+        break
+    factory = TransportFactory()
+    transport = factory.createTransport(user_input)
+    transport.book()
+    
